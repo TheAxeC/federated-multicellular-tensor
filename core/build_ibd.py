@@ -18,7 +18,7 @@ def main():
     if (C.CACHE / "ibd_pseudobulk.npz").exists():
         print("[cache] ibd_pseudobulk.npz present; skipping the atlas rebuild")
         return
-    with h5py.File(C.DATA / "ibd.h5ad", "r") as f:
+    with h5py.File(C.h5ad("ibd.h5ad"), "r") as f:
         obs, var = f["obs"], f["var"]
         sample = read_obs_col(obs, "sample_id").astype(str)
         comp = read_obs_col(obs, "author_cell_type_category").astype(str)

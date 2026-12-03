@@ -3,7 +3,7 @@
 Run from this directory:
     python paper.py
 
-Assumes the public CZ CELLxGENE atlases are downloaded to ~/fed_immune_tensor/data/ (see README "Data").
+Assumes the public CZ CELLxGENE atlases are downloaded to ~/data/<registry key>/ (see README "Data").
 Outputs land in results/*.md and figures/*.pdf (both regenerable; not part of the deposit).
 
 The three core atlases (lupus, COVID, IBD) drive recovery, privacy, DP-feasibility, the ablations, and the
@@ -50,13 +50,13 @@ def main():
     from experiments import multicellular_gonogo, lung_federated
     for prefix, fname in [("kidney", "kidney.h5ad"), ("lung", "lung.h5ad"),
                           ("heart", "heart.h5ad"), ("liver", "liver.h5ad")]:
-        if (C.DATA / fname).exists():
+        if C.h5ad(fname).exists():
             print(f"\n== multicellularity map: {prefix} ==", flush=True)
             build_generic.main(prefix, fname)
             multicellular_gonogo.run(prefix)
         else:
-            print(f"   (skip {prefix}: {fname} not in {C.DATA})")
-    if (C.DATA / "lung.h5ad").exists():
+            print(f"   (skip {prefix}: {C.h5ad(fname)} not found)")
+    if C.h5ad("lung.h5ad").exists():
         _run("experiments.lung_federated", "lung federated (the anchor fibrotic win)")
 
     # 8. manuscript figures

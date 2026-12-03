@@ -20,7 +20,7 @@ def main():
     if (C.CACHE / "covid_pseudobulk.npz").exists():
         print("[cache] covid_pseudobulk.npz present; skipping the atlas rebuild")
         return
-    with h5py.File(C.DATA / "covid.h5ad", "r") as f:
+    with h5py.File(C.h5ad("covid.h5ad"), "r") as f:
         obs, var = f["obs"], f["var"]
         donor = read_obs_col(obs, "donor_id").astype(str)
         ctype = read_obs_col(obs, "initial_clustering").astype(str)

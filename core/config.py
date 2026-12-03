@@ -5,12 +5,37 @@ inter-individual variation in lupus PBMCs is a coordinated INTERFERON-STIMULATED
 program, strongest in monocytes, that separates SLE from controls. A federated decomposition is
 correct iff it recovers THAT program (and the SLE/control donor separation) as well as a central one.
 """
+import os
 from pathlib import Path
 
-ROOT = Path.home() / "fed_immune_tensor"
-DATA = ROOT / "data"
+# All local data lives under ~/data/<dataset>. Each CELLxGENE atlas sits in the folder named by its
+# key in the hub's dataset registry (.oculus/data/research/data.yml) under FED_IMMUNE_DATA (default
+# ~/data); the pseudobulk caches built from them sit under FED_IMMUNE_ROOT (default
+# ~/data/fed-immune-tensor). Never hardcode an absolute /Users/... path here.
+DATA_ROOT = Path(os.environ.get("FED_IMMUNE_DATA", Path.home() / "data"))
+ROOT = Path(os.environ.get("FED_IMMUNE_ROOT", Path.home() / "data" / "fed-immune-tensor"))
 CACHE = ROOT / "cache"
-H5AD = DATA / "lupus.h5ad"
+
+# The registry key of each atlas file, which names the folder the file sits in.
+H5AD_KEYS = {
+    "lupus.h5ad": "cellxgene-lupus",
+    "covid.h5ad": "cellxgene-covid",
+    "ibd.h5ad": "cellxgene-ibdverse",
+    "lung.h5ad": "cellxgene-lung-ild",
+    "liver.h5ad": "cellxgene-liver-psc",
+    "heart.h5ad": "cellxgene-heart-dcm",
+    "kidney.h5ad": "cellxgene-kidney",
+    "ifald.h5ad": "cellxgene-ifald-liver",
+    "cf.h5ad": "cellxgene-cf-airway",
+}
+
+
+def h5ad(fname):
+    """The path of one atlas file, in the folder of its registry key."""
+    return DATA_ROOT / H5AD_KEYS[fname] / fname
+
+
+H5AD = h5ad("lupus.h5ad")
 
 CODE = Path(__file__).resolve().parents[1]          # the package root (core/ lives one level down)
 RESULTS = CODE / "results"                          # generated logs (regenerable; deposit-excluded)

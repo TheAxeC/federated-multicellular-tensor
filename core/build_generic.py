@@ -6,7 +6,7 @@ CELLxGENE-standard obs columns (donor_id / cell_type / disease) and var feature_
   cache/{prefix}_groups.csv       group, donor, celltype, n_cells, disease
   cache/{prefix}_genes.txt        gene symbols
 
-Usage:  python3 build_generic.py <prefix> <h5ad_filename_in_DATA>
+Usage:  python3 build_generic.py <prefix> <h5ad_filename_in_config.H5AD_KEYS>
         python3 build_generic.py kidney kidney.h5ad
 """
 import sys
@@ -18,7 +18,7 @@ from core.build_pseudobulk import read_obs_col, resolve, gene_names, DONOR_CANDS
 
 
 def main(prefix, fname):
-    path = C.DATA / fname
+    path = C.h5ad(fname)
     with h5py.File(path, "r") as f:
         obs, var = f["obs"], f["var"]
         dcol = resolve(obs, DONOR_CANDS, "donor")

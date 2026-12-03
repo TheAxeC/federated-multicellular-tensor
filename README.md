@@ -25,15 +25,15 @@ The **algorithm** lives in `core/` (the tensor + decomposition) and in two `expe
 
 ## Data (public, CZ CELLxGENE)
 
-Download each atlas's `.h5ad` into `~/fed_immune_tensor/data/` (path configurable in `core/config.py`):
+Download each atlas's `.h5ad` into its own folder under `~/data/` (set `FED_IMMUNE_DATA` to use another root; the folders are in `core/config.py`'s `H5AD_KEYS`):
 
 | Atlas | CELLxGENE collection | file |
 |---|---|---|
-| SLE / lupus (Perez 2022) | `436154da-bcf1-4130-9c8b-120ff9a888f2` | `lupus.h5ad` |
-| COVID-19 (Stephenson 2021) | `ddfad306-714d-4cc0-9985-d9072820c530` | `covid.h5ad` |
-| IBDverse (Crohn's gut) | `7f7fdf50-aa0e-4a6f-979c-53655cac9d5d` | `ibd.h5ad` |
-| Lung ILD (Natri 2024) | `0c8a364b` (per-tissue map) | `lung.h5ad` |
-| Liver PSC/PBC (Andrews 2024) | `0c8a364b` / dataset `02792605` | `liver.h5ad` |
+| SLE / lupus (Perez 2022) | `436154da-bcf1-4130-9c8b-120ff9a888f2` | `cellxgene-lupus/lupus.h5ad` |
+| COVID-19 (Stephenson 2021) | `ddfad306-714d-4cc0-9985-d9072820c530` | `cellxgene-covid/covid.h5ad` |
+| IBDverse (Crohn's gut) | `7f7fdf50-aa0e-4a6f-979c-53655cac9d5d` | `cellxgene-ibdverse/ibd.h5ad` |
+| Lung ILD (Natri 2024) | `0c8a364b` (per-tissue map) | `cellxgene-lung-ild/lung.h5ad` |
+| Liver PSC/PBC (Andrews 2024) | `0c8a364b` / dataset `02792605` | `cellxgene-liver-psc/liver.h5ad` |
 
 Each `.h5ad` download URL is on its CELLxGENE collection page. Raw cells are never redistributed; only low-dimensional program subspaces are exchanged in the federated protocol.
 
